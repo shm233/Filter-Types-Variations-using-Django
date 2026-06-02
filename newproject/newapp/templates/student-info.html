@@ -1,0 +1,91 @@
+{% extends 'master/base.html' %}
+
+{% block Body %}
+  <h1>Student List for {{ dept_name }}</h1>
+
+  <form action="" method="GET">
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label for="" class="col-form-label">Department</label>
+      </div>
+      <div class="col-auto">
+        <select
+        class="form-select"
+        name="dept_name"
+        id=""
+        aria-label="Default select example">
+          <option value="">-----</option>
+
+          {% for d in department %}
+            <option value="{{d.id}}"
+            
+            {% if dept_name == d.id %}
+                selected
+            {% endif %}>                >
+                {{d.name}}-{{forloop.counter}}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </div>
+      <div class="col-auto">
+        <a href="{% url 'studentinformation' %}" class="btn btn-danger">Clear</a>
+      </div>
+    </div>
+  </form>
+
+  <form action="" method="GET">
+    <div class="row g-3 align-items-center">
+  <div class="col-auto">
+    <label for="" class="col-form-label">Search</label>
+  </div>
+  <div class="col-auto">
+    <input
+    type="text"
+    id=""
+    name="search_data"
+    class="form-control"
+    aria-describedby="text example"
+    value="{% if search_data %}{{search_data}}{% endif %}">
+  </div>
+  <div class="col-auto">
+    <span id="" class="form-text">
+      Search your desired data by name or contact
+    </span>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-success">Search</button>
+    <a href="{% url 'studentinformation' %}" class="btn btn-info">Clear</a>
+  </div>
+</div>
+
+  </form>
+    
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr>
+        <th>Sl</th>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Department</th>
+        <th>Image</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for s in students %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.contact }}</td>
+          <td>{{ s.department }}</td>
+          <td>
+            <img src="{{ s.image.url }}" alt="" width="50px" height="50px" />
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
