@@ -1,0 +1,67 @@
+{% extends 'master/base.html' %}
+
+{% block Body %}
+  <h1>Product List</h1>
+
+  <form action="" method="get">
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label for="inputPassword6" class="col-form-label">Search Box</label>
+      </div>
+      <div class="col-auto">
+        <input type="text" id="" name="search" class="form-control" aria-describedby="passwordHelpInline" placeholder="Search for your product." />
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="{% url 'dashboard_view' %}" class="btn btn-danger">Clear</a>
+      </div>
+    </div>
+    </form>
+    <form>
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label for="inputPassword6" class="col-form-label">Price Search Pool</label>
+      </div>
+      <div class="col-auto">
+        <input type="text" name="min_price" id="" class="form-control" aria-describedby="texthelpInline" placeholder="Minimum desired Price" />
+      </div>
+      <div class="col-auto">
+        <input type="text" name="max_price" id="" class="form-control" aria-describedby="texthelpInline" placeholder="Maximum desired Price" />
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Match Price</button>
+        <a href="{% url 'dashboard_view' %}" class="btn btn-warning">Clear Price</a>
+      </div>
+    </div>
+  </form>
+
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Image</th>
+        <th>Status</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+
+    {% for c in clothes %}
+      <tbody>
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{{ c.category }}</td>
+          <td>{{ c.price }}</td>
+          <td>{{ c.qty }}</td>
+          <td>
+            <img src="{{ c.image.url }}" alt="" width="80px" height="50px" />
+          </td>
+          <td>{{ c.status }}</td>
+          <td>{{ c.created_at }}</td>
+        </tr>
+      </tbody>
+    {% endfor %}
+  </table>
+{% endblock %}
